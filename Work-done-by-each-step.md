@@ -50,3 +50,39 @@
 10. Allows the option to add specific compounds that are flagged to be salt stripped even though they fit the criteria for being excluded from the process.  Currently one specific example is ranitidine bismuth citrate (CHEMBL2111286).
 
 ## New (proposed)
+
+
+# CheckMolecule()
+
+## Current
+1. Number of atoms <1 i.e. empty CTAB
+2. Polymer
+3. V3000 mol file
+4. 3D coordinates in mol file
+5. Illegal bond type
+6. Illegal bond stereo
+7. Multiple stereobonds on stereoatom
+8. Overlapping atoms (atoms with identical coordinates)
+9. Zero coordinates (all atoms have zero coordinates) - can happen when mol file created from smiles stereo bond in ring
+10. Stereobond in ring
+11. Stereobond between stereo centres
+12. Crossed bonds in ring
+13. Radicals that don’t fit known stable radical patterns (allowed are 'Nitric Oxide, Aminoxyl’)
+14. StereoCentersMOL/INCHI/CSMILES mismatch
+15. StereoCentersMOL_CSMILES/INCHI mismatch
+16. StereoCentersMOL_INCHI/CSMILES mismatch
+17. StereoCentersINCHI_CSMILES/MOL mismatch
+18. InChI warning:Unknown element(s)
+19. InChI warning:Bond to nonexistent atom
+20. InChI warning:Multiple bonds between two atoms
+21. InChI warning:Atom has more than 3 aromatic bonds
+22. InChI warning:Too many atoms
+23. InChI warning:Atom X has more than 20 bonds
+24. InChI warning:Accepted unusual valence(s)
+25. InChI warning:Empty structure
+26. InChI warning:All other warnings
+
+
+## New (proposed)
+
+
