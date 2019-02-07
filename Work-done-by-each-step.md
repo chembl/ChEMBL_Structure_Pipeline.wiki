@@ -34,6 +34,7 @@
 13. If formal charge on molecule is not zero then protonate and/or deprotonate to neutralise molecule (accepting that for some examples of compounds with quaternary nitrogens and multiple carboxyl, sulphates, phosphates this might not be possible).
 14. Correct amides with N=COH
 15. Correct bond angles where possible
+16. Add chiral Hs
 
 # GetParentMolecule()
 ## Current
