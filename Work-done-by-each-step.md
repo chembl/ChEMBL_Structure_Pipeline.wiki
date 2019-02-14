@@ -81,8 +81,29 @@
 24. InChI warning:Accepted unusual valence(s)
 25. InChI warning:Empty structure
 26. InChI warning:All other warnings
-
+27. Illegal input
 
 ## New (proposed)
-
+1. Number of atoms <1 i.e. empty CTAB
+2. Polymer
+3. V3000 mol file
+4. 3D coordinates in mol file
+5. Illegal bond type
+6. Illegal bond stereo
+7. Multiple stereobonds on stereoatom
+8. Overlapping atoms (atoms with identical coordinates)
+9. Zero coordinates (all atoms have zero coordinates) - can happen when mol file created from smiles stereo bond in ring
+10. Stereobond in ring
+11. Stereobond between stereo centres
+12. Crossed bonds in ring
+13. Radicals that don’t fit known stable radical patterns (allowed are 'Nitric Oxide, Aminoxyl’)
+14. StereoCentersMOL/INCHI/CSMILES mismatch
+15. StereoCentersMOL_CSMILES/INCHI mismatch
+16. StereoCentersMOL_INCHI/CSMILES mismatch
+17. StereoCentersINCHI_CSMILES/MOL mismatch
+18. InChI warning:Accepted unusual valence(s)
+19. InChI warning:Empty structure
+20. Any other InChI error
+21. InChI warning:All other warnings
+22. Illegal input
 
