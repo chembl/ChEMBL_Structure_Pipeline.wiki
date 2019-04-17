@@ -16,25 +16,28 @@
 14. Correct amides with N=COH
 15. Correct bond angles where possible
 
-## New (proposed)
+## New (implemented)
 
-1. Clears S Group data from the mol file
-2. RDKit Standardization:
-   1. Identifies and fixes bad valence (where possible)
-   2. Kekulise structures
-   3. Standardise NO2 groups to [N+](=O)[O-]
-   4. Fix wiggly bonds on sp3 carbons - sets atoms and bonds marked as unknown stereo to no stereo
-   5. “Fix wiggly bonds” on double bonds – set to crossed bond
-   6. Remove explicit hydrogens from molecules (excepting certain atom types)
-4. Fix KO to K+ O- and NaO to Na+ O- (Also add Li+ to this)
-6. Change NH+ Cl- to N and HCl
+1. Handle unknown stereochemistry. Handled by the Mol file parser.
+   1. Fix wiggly bonds on sp3 carbons - sets atoms and bonds marked as unknown stereo to no stereo
+   2. Fix wiggly bonds on double bonds – set double bond to crossed bond
+2. Clears S Group data from the mol file
+3. Kekulize the structure
+4. Remove non-chiral H atoms (Hs that don't have wedged bonds to them in the mol block)
+5. Normalization:
+   1. Fix hypervalent nitro groups 
+   2. Fix KO to K+ O- and NaO to Na+ O- (Also add Li+ to this)
+   3. Correct amides with N=COH
+   4. Standardise sulphoxides to charge separated form
+   5. Standardize diazonium N (atom `:2` here: `[*:1]-[N;X2:2]#[N;X1:3]>>[*:1]`) to N+
+   6. Ensure quaternary N is charged
+   7. Ensure trivalent O (`[*:1]=[O;X2;v3;+0:2]-[#6:3]`) is charged
+   8. Ensure trivalent S (`[O:1]=[S;D2;+0:2]-[#6:3]`) is charged 
+   9. Ensure halogen with no neighbors (`[F,Cl,Br,I;X0;+0:1]`) is charged
+6. If formal charge on molecule is not zero then protonate and/or deprotonate to neutralise molecule (accepting that for some examples of compounds with quaternary nitrogens and multiple carboxyl, sulphates, phosphates this might not be possible).
 7. Remove stereo from tartrate to simplify salt matching
-10. Normalise (straighten) triple bonds and allenes 
-11. Standardise sulphoxides to charge separated form (need to take care this is just sulphoxides and not sulphonamides or sulphones)
-13. If formal charge on molecule is not zero then protonate and/or deprotonate to neutralise molecule (accepting that for some examples of compounds with quaternary nitrogens and multiple carboxyl, sulphates, phosphates this might not be possible).
-14. Correct amides with N=COH
-15. Correct bond angles where possible
-16. Add chiral Hs
+8. Normalise (straighten) triple bonds and allenes 
+9. ~Add chiral Hs~
 
 # GetParentMolecule()
 ## Current
