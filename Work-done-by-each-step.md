@@ -37,7 +37,7 @@
 6. If formal charge on molecule is not zero then protonate and/or deprotonate to neutralise molecule (accepting that for some examples of compounds with quaternary nitrogens and multiple carboxyl, sulphates, phosphates this might not be possible).
 7. Remove stereo from tartrate to simplify salt matching
 8. Normalise (straighten) triple bonds and allenes 
-9. ~Add chiral Hs~
+9. ~Add chiral Hs~ This is desirable, but it's very easy to get things wrong and create an incorrect stereoisomer. We won't do it on the first pass.
 
 # GetParentMolecule()
 ## Current
