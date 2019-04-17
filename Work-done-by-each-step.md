@@ -18,7 +18,7 @@
 
 ## New (implemented)
 
-1. Handle unknown stereochemistry. Handled by the Mol file parser.
+1. Standardize unknown stereochemistry (Handled by the RDKit Mol file parser)
    1. Fix wiggly bonds on sp3 carbons - sets atoms and bonds marked as unknown stereo to no stereo
    2. Fix wiggly bonds on double bonds – set double bond to crossed bond
 2. Clears S Group data from the mol file
@@ -86,27 +86,32 @@
 26. InChI warning:All other warnings
 27. Illegal input
 
-## New (proposed)
+## New (Implemented)
 1. Number of atoms <1 i.e. empty CTAB
 2. Polymer
 3. V3000 mol file
 4. 3D coordinates in mol file
-5. Illegal bond type
-6. Illegal bond stereo
-7. Multiple stereobonds on stereoatom
-8. Overlapping atoms (atoms with identical coordinates)
-9. Zero coordinates (all atoms have zero coordinates) - can happen when mol file created from smiles stereo bond in ring
-10. Stereobond in ring
-11. Stereobond between stereo centres
-12. Crossed bonds in ring
-13. Radicals that don’t fit known stable radical patterns (allowed are 'Nitric Oxide, Aminoxyl’)
-14. StereoCentersMOL/INCHI/CSMILES mismatch
-15. StereoCentersMOL_CSMILES/INCHI mismatch
-16. StereoCentersMOL_INCHI/CSMILES mismatch
-17. StereoCentersINCHI_CSMILES/MOL mismatch
-18. InChI warning:Accepted unusual valence(s)
-19. InChI warning:Empty structure
-20. Any other InChI error
-21. InChI warning:All other warnings
-22. Illegal input
+5. 3D flag set on 2D molecule
+6. Illegal bond type
+7. Illegal bond stereo
+8. Multiple stereobonds on stereoatom
+9. Overlapping atoms (atoms with identical coordinates)
+10. Zero coordinates (all atoms have zero coordinates) - can happen when mol file created from smiles 
+11. Stereobond in ring
+12. Stereobond between stereo centres
+13. Crossed bonds in ring
+14. Radicals that don’t fit known stable radical patterns (allowed are 'Nitric Oxide, Aminoxyl’)
+15. StereoCenters MOL/InChI/RDKit mismatch
+16. StereoCenters MOL_RDKit/InChI mismatch
+17. StereoCenters MOL_InChI/RDKit mismatch
+18. StereoCenters InChI_RDKit/MOL mismatch
+19. InChI warning:Accepted unusual valence(s)
+20. InChI warning:Empty structure
+21. InChI ambiguous stereo
+22. Any other InChI error/warning
+23. Illegal input (mol block could not be parsed)
 
+### A note on the StereoCenters counts:
+- Mol: number of atoms where a wedged bond starts
+- InChI: number of tetrahedral stereocenters
+- RDKit: number of atomic stereocenters remaining after calling `Chem.AssignStereochemistry()`
