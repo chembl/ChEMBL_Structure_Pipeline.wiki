@@ -1,22 +1,4 @@
-# StandardiseMolecule()
-## Current
-1. Clears S Group data from the mol file
-2. Kekulise structures
-3. Identifies and fixes bad valence (where possible)
-4. Fix KO to K+ O- and NaO to Na+ O- (Also add Li+ to this)
-5. Standardise NO2 groups to [N+](=O)[O-]
-6. Change NH+ Cl- to N and HCl
-7. Remove stereo from tartrate to simplify salt matching
-8. Fix wiggly bonds on sp3 carbons - sets atoms and bonds marked as unknown stereo to no stereo 
-9. Remove explicit hydrogens from molecules (excepting certain atom types)
-10. Normalise (straighten) triple bonds and allenes 
-11. Standardise sulphoxides to charge separated form (need to take care this is just sulphoxides and not sulphonamides or sulphones)
-12. “Fix wiggly bonds” on double bonds – set to crossed bond
-13. If formal charge on molecule is not zero then protonate and/or deprotonate to neutralise molecule (accepting that for some examples of compounds with quaternary nitrogens and multiple carboxyl, sulphates, phosphates this might not be possible).
-14. Correct amides with N=COH
-15. Correct bond angles where possible
-
-## New (implemented)
+# standardize_molblock()
 
 1. Standardize unknown stereochemistry (Handled by the RDKit Mol file parser)
    1. Fix wiggly bonds on sp3 carbons - sets atoms and bonds marked as unknown stereo to no stereo
@@ -37,9 +19,8 @@
 6. If formal charge on molecule is not zero then protonate and/or deprotonate to neutralise molecule (accepting that for some examples of compounds with quaternary nitrogens and multiple carboxyl, sulphates, phosphates this might not be possible).
 7. Remove stereo from tartrate to simplify salt matching
 8. Normalise (straighten) triple bonds and allenes 
-9. ~Add chiral Hs~ This is desirable, but it's very easy to get things wrong and create an incorrect stereoisomer. We won't do it on the first pass.
 
-# GetParentMolecule()
+# get_parent_molblock()
 ## Current
 1. Identify salts or isotopes for processing (currently this is done from the inchi e.g. inchi like '%.%' or inchi like '%/i%’ but can be achieved in other ways).
 2. Identify metal containing compounds for which structures are to be excluded from ChEMBL (using a metal list and a set of rules – details to be supplied). For these molecules they do not need to be salt stripped.  However, from these compounds water molecules and isotopes are removed to make a parent so they can be grouped as parents and salts
