@@ -9,8 +9,7 @@ Add content here
 | [[/images/neutralization/chg5.png]] | [[/images/neutralization/chg2.png]] | Remove H to bring charge to zero | 
 | [[/images/neutralization/chg7.png]] | [[/images/neutralization/chg8.png]] | Add/remove Hs to bring charge to zero  | 
 | [[/images/neutralization/chg9.png]] | [[/images/neutralization/chg10.png]] |Zwitterionic form  | 
-| [[/images/neutralization/chg11.png]] | [[/images/neutralization/chg12.png]] |  
-Adding H to neutralize carboxylic acid would leave the molecule with a charge | 
+| [[/images/neutralization/chg11.png]] | [[/images/neutralization/chg12.png]] | Adding H to neutralize carboxylic acid would leave the molecule with a charge | 
 | [[/images/neutralization/chg13.png]] | [[/images/neutralization/chg14.png]] | nothing to do here | 
 | [[/images/neutralization/chg15.png]] | [[/images/neutralization/chg16.png]] | Two symmetric choices for where to add the H to make the molecule neutral | 
 | [[/images/neutralization/chg17.png]] | [[/images/neutralization/chg18.png]] | "Arbitrary choice", but will be done canonically (so that the same arbitrary answer is always generated) | 
