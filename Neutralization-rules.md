@@ -16,12 +16,12 @@ Add content here
 
 # Interaction between neutralization and salt stripping
 
-| Original | Neutralized | Parent |
-|----------|-------------|--------|
-| [[/images/neutralization/salt1.png]] | [[/images/neutralization/salt2.png]] | [[/images/neutralization/salt3.png]] | 
-| [[/images/neutralization/salt4.png]] | [[/images/neutralization/salt5.png]] | [[/images/neutralization/salt6.png]] | 
-| [[/images/neutralization/salt7.png]] | [[/images/neutralization/salt5.png]] | [[/images/neutralization/salt6.png]] | 
-| [[/images/neutralization/salt10.png]] | [[/images/neutralization/salt11.png]] | [[/images/neutralization/salt12.png]] | 
-| [[/images/neutralization/salt13.png]] | [[/images/neutralization/salt14.png]] | [[/images/neutralization/salt15.png]] | 
-| [[/images/neutralization/salt16.png]] | [[/images/neutralization/salt17.png]] | [[/images/neutralization/salt18.png]] | 
-| [[/images/neutralization/salt19.png]] | [[/images/neutralization/salt20.png]] | [[/images/neutralization/salt21.png]] | 
+| Original | Neutralized | Parent | Notes |
+|----------|-------------|--------|-------|
+| [[/images/neutralization/salt1.png]] | [[/images/neutralization/salt2.png]] | [[/images/neutralization/salt3.png]] | |
+| [[/images/neutralization/salt4.png]] | [[/images/neutralization/salt5.png]] | [[/images/neutralization/salt6.png]] | Assumes CCN(CC)CC is a salt and NCCCO is not a salt.| 
+| [[/images/neutralization/salt7.png]] | [[/images/neutralization/salt5.png]] | [[/images/neutralization/salt6.png]] |  Assumes CCN(CC)CC is a salt and NCCCO is not a salt.|
+| [[/images/neutralization/salt10.png]] | [[/images/neutralization/salt11.png]] | [[/images/neutralization/salt12.png]] | | 
+| [[/images/neutralization/salt13.png]] | [[/images/neutralization/salt14.png]] | [[/images/neutralization/salt15.png]] | | 
+| [[/images/neutralization/salt16.png]] | [[/images/neutralization/salt17.png]] | [[/images/neutralization/salt18.png]] | | 
+| [[/images/neutralization/salt19.png]] | [[/images/neutralization/salt20.png]] | [[/images/neutralization/salt21.png]] |  |
