@@ -4,7 +4,7 @@ Add content here
 
 | Original | Neutralized | Notes |
 |----------|-------------|-------|
-| [[/images/neutralization/chg1.png|image]] | [[/images/neutralization/chg2.png|image]] | Add/remove Hs to bring charge to zero | 
+| [[/images/neutralization/chg1.png]] | [[/images/neutralization/chg2.png|image]] | Add/remove Hs to bring charge to zero | 
 | [[/images/neutralization/chg3.png|image]] | [[/images/neutralization/chg2.png|image]] |  | 
 | [[/images/neutralization/chg5.png|image]] | [[/images/neutralization/chg2.png|image]] |  | 
 | [[/images/neutralization/chg7.png|image]] | [[/images/neutralization/chg8.png|image]] |  | 
