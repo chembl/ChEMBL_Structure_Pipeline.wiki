@@ -1,5 +1,3 @@
-Add content here
-
 # Neutralization Rules
 
 | Original | Neutralized | Notes |
