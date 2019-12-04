@@ -5,7 +5,7 @@
    2. Fix wiggly bonds on double bonds – set double bond to crossed bond
 2. Clears S Group data from the mol file
 3. Kekulize the structure
-4. Remove non-chiral H atoms (Hs that don't have wedged bonds to them in the mol block)
+4. Remove H atoms (See the page on explicit Hs for more details)
 5. Normalization:
    1. Fix hypervalent nitro groups 
    2. Fix KO to K+ O- and NaO to Na+ O- (Also add Li+ to this)
@@ -16,58 +16,30 @@
    7. Ensure trivalent O (`[*:1]=[O;X2;v3;+0:2]-[#6:3]`) is charged
    8. Ensure trivalent S (`[O:1]=[S;D2;+0:2]-[#6:3]`) is charged 
    9. Ensure halogen with no neighbors (`[F,Cl,Br,I;X0;+0:1]`) is charged
-6. If formal charge on molecule is not zero then protonate and/or deprotonate to neutralise molecule (accepting that for some examples of compounds with quaternary nitrogens and multiple carboxyl, sulphates, phosphates this might not be possible).
+6. The moleucle is neutralized, if possible. See the page on neutralization rules for more details.
 7. Remove stereo from tartrate to simplify salt matching
 8. Normalise (straighten) triple bonds and allenes 
 
-# get_parent_molblock()
-## Current
-1. Identify salts or isotopes for processing (currently this is done from the inchi e.g. inchi like '%.%' or inchi like '%/i%’ but can be achieved in other ways).
-2. Identify metal containing compounds for which structures are to be excluded from ChEMBL (using a metal list and a set of rules – details to be supplied). For these molecules they do not need to be salt stripped.  However, from these compounds water molecules and isotopes are removed to make a parent so they can be grouped as parents and salts
-3. For all other compounds salt stripping is performed to form a parent molecule
-4. Salts removed according to the CHEMBL salt list 
-5. Solvents are then removed according to the solvents list
-6. Isotopes are removed
-7. If no salts are removed the molecule is defined as a mixture but isotopes are then removed
-8. Check for “empty" salts i.e. both components are salts.  If this is true the salt is recreated but any isotopes or solvent are removed
-9. Formal charges before and after salt stripping are checked and parent neutralised if necessary. This will deal with carboxylic acid salts and HCl salts where the molecules are drawn as XNH+ and Cl- rather than XN and HCl
-10. Allows the option to add specific compounds that are flagged to be salt stripped even though they fit the criteria for being excluded from the process.  Currently one specific example is ranitidine bismuth citrate (CHEMBL2111286).
+## Removing Hs
 
-## New (proposed)
+
+# get_parent_molblock()
+
+1. Sets all isotopes to 0 and removes Hs. This extra H removal step is necessary because previous H removal will have skipped D or T atoms (see the page on explicit Hs for more details)
+2. Solvents (defined in a list) are removed unless this step removes *all* fragments, in which case the molecule is not modified.
+3. Salts (defined in a list) are removed unless this step removes *all* fragments, in which the molecule is not modified.
+4. Duplicate fragments (duplication detected after neutralizing and removing Hs from fragments) are removed. Duplicates are detected using canonical SMILES, so fragments that are tautomers of each other will not be removed in this step.
+5. The remaining molecule is neutralized, if possible. See the page on neutralization rules for more details.
+6. The exclusion flag is checked (see the page on the exclusion flag for more details). If the flag is set, the molecule remaining after solvent stripping is returned. Two specific examples illustrating where this makes a difference are ranitidine bismuth citrate (CHEMBL2111286) - the Bi ion is stripped as a salt and ranitidine is the parent - and CuCl2.2H2O - the waters (solvent) and chloride ions (salts) are removed, but the exclusion flag is set by the Cu+2 that remains so the parent is CuCl2. 
+
+
 
 
 # CheckMolecule()
 
-## Current
-1. Number of atoms <1 i.e. empty CTAB
-2. Polymer
-3. V3000 mol file
-4. 3D coordinates in mol file
-5. Illegal bond type
-6. Illegal bond stereo
-7. Multiple stereobonds on stereoatom
-8. Overlapping atoms (atoms with identical coordinates)
-9. Zero coordinates (all atoms have zero coordinates) - can happen when mol file created from smiles stereo bond in ring
-10. Stereobond in ring
-11. Stereobond between stereo centres
-12. Crossed bonds in ring
-13. Radicals that don’t fit known stable radical patterns (allowed are 'Nitric Oxide, Aminoxyl’)
-14. StereoCentersMOL/INCHI/CSMILES mismatch
-15. StereoCentersMOL_CSMILES/INCHI mismatch
-16. StereoCentersMOL_INCHI/CSMILES mismatch
-17. StereoCentersINCHI_CSMILES/MOL mismatch
-18. InChI warning:Unknown element(s)
-19. InChI warning:Bond to nonexistent atom
-20. InChI warning:Multiple bonds between two atoms
-21. InChI warning:Atom has more than 3 aromatic bonds
-22. InChI warning:Too many atoms
-23. InChI warning:Atom X has more than 20 bonds
-24. InChI warning:Accepted unusual valence(s)
-25. InChI warning:Empty structure
-26. InChI warning:All other warnings
-27. Illegal input
 
-## New (Implemented)
+## Implemented checks
+
 1. Number of atoms <1 i.e. empty CTAB
 2. Polymer
 3. V3000 mol file

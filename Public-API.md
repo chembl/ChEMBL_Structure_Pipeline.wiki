@@ -4,8 +4,8 @@ All functions are in the `structurepipeline` module
 * `structurepipeline.check_molblock(Mol block)` -> tuple of `(score, warning)` tuples sorted by decreasing `score`
 * `structurepipeline.standardize_molblock(Mol block)` -> Mol block
 * `structurepipeline.standardize_mol(RDKit mol)` -> RDKit mol
-* `structurepipeline.get_parent_molblock(Mol block)` -> Mol block
-* `structurepipeline.get_parent_mol(RDKit_mol)` -> RDKit mol
+* `structurepipeline.get_parent_molblock(Mol block)` -> Mol block, exclude flag
+* `structurepipeline.get_parent_mol(RDKit_mol)` -> RDKit mol, exclude flag
 
 Examples:
 ```
@@ -52,7 +52,7 @@ Examples:
       1  4  1  0
     M  END
 
-    >>> mb = structurepipeline.get_parent_molblock('''
+    >>> mb,exclude = structurepipeline.get_parent_molblock('''
     ...   Mrv1810 07121910262D          
     ... 
     ...   3  1  0  0  0  0            999 V2000
@@ -73,7 +73,7 @@ Examples:
       1  2  1  0
     M  END
     
-    >>>
+    >>> 
 
 
 ```
