@@ -5,7 +5,7 @@
    2. Fix wiggly bonds on double bonds – set double bond to crossed bond
 2. Clears S Group data from the mol file
 3. Kekulize the structure
-4. Remove H atoms (See the [[page on explicit Hs|ExplicitHs.md]] for more details)
+4. Remove H atoms (See the [[page on explicit Hs|ExplicitHs]] for more details)
 5. Normalization:
    1. Fix hypervalent nitro groups 
    2. Fix KO to K+ O- and NaO to Na+ O- (Also add Li+ to this)
