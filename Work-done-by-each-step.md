@@ -1,5 +1,7 @@
 # standardize_molblock()
 
+If the molecule causes the exclusion flag to be set, this function does nothing. See the [[page on the exclusion flag|Exclusion-Flag]] for more details.
+
 1. Standardize unknown stereochemistry (Handled by the RDKit Mol file parser)
    1. Fix wiggly bonds on sp3 carbons - sets atoms and bonds marked as unknown stereo to no stereo
    2. Fix wiggly bonds on double bonds – set double bond to crossed bond
@@ -27,7 +29,7 @@
 3. Salts (defined in a list) are removed unless this step removes *all* fragments, in which the molecule is not modified.
 4. Duplicate fragments (duplication detected after neutralizing and removing Hs from fragments) are removed. Duplicates are detected using canonical SMILES, so fragments that are tautomers of each other will not be removed in this step.
 5. The remaining molecule is neutralized, if possible. See the [[page on neutralization rules|Neutralization-rules]] for more details.
-6. The exclusion flag is checked (see the page on the exclusion flag for more details). If the flag is set, the molecule remaining after solvent stripping is returned. Two specific examples illustrating where this makes a difference are ranitidine bismuth citrate (CHEMBL2111286) - the Bi ion is stripped as a salt and ranitidine is the parent - and CuCl2.2H2O - the waters (solvent) and chloride ions (salts) are removed, but the exclusion flag is set by the Cu+2 that remains so the parent is CuCl2. 
+6. The exclusion flag is checked (see the [[page on the exclusion flag|Exclusion-Flag]] for more details). If the flag is set, the molecule remaining after solvent stripping is returned. Two specific examples illustrating where this makes a difference are ranitidine bismuth citrate (CHEMBL2111286) - the Bi ion is stripped as a salt and ranitidine is the parent - and CuCl2.2H2O - the waters (solvent) and chloride ions (salts) are removed, but the exclusion flag is set by the Cu+2 that remains so the parent is CuCl2. 
 
 
 
