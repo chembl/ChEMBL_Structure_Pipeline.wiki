@@ -16,17 +16,17 @@
    7. Ensure trivalent O (`[*:1]=[O;X2;v3;+0:2]-[#6:3]`) is charged
    8. Ensure trivalent S (`[O:1]=[S;D2;+0:2]-[#6:3]`) is charged 
    9. Ensure halogen with no neighbors (`[F,Cl,Br,I;X0;+0:1]`) is charged
-6. The moleucle is neutralized, if possible. See the page on neutralization rules for more details.
+6. The molecule is neutralized, if possible. See the [[page on neutralization rules|Neutralization-rules]] for more details.
 7. Remove stereo from tartrate to simplify salt matching
 8. Normalise (straighten) triple bonds and allenes 
 
 # get_parent_molblock()
 
-1. Sets all isotopes to 0 and removes Hs. This extra H removal step is necessary because previous H removal will have skipped D or T atoms (see the page on explicit Hs for more details)
+1. Sets all isotopes to 0 and removes Hs. This extra H removal step is necessary because previous H removal will have skipped D or T atoms (see the [[page on explicit Hs|ExplicitHs]] for more details)
 2. Solvents (defined in a list) are removed unless this step removes *all* fragments, in which case the molecule is not modified.
 3. Salts (defined in a list) are removed unless this step removes *all* fragments, in which the molecule is not modified.
 4. Duplicate fragments (duplication detected after neutralizing and removing Hs from fragments) are removed. Duplicates are detected using canonical SMILES, so fragments that are tautomers of each other will not be removed in this step.
-5. The remaining molecule is neutralized, if possible. See the page on neutralization rules for more details.
+5. The remaining molecule is neutralized, if possible. See the [[page on neutralization rules|Neutralization-rules]] for more details.
 6. The exclusion flag is checked (see the page on the exclusion flag for more details). If the flag is set, the molecule remaining after solvent stripping is returned. Two specific examples illustrating where this makes a difference are ranitidine bismuth citrate (CHEMBL2111286) - the Bi ion is stripped as a salt and ranitidine is the parent - and CuCl2.2H2O - the waters (solvent) and chloride ions (salts) are removed, but the exclusion flag is set by the Cu+2 that remains so the parent is CuCl2. 
 
 
