@@ -20,9 +20,6 @@
 7. Remove stereo from tartrate to simplify salt matching
 8. Normalise (straighten) triple bonds and allenes 
 
-## Removing Hs
-
-
 # get_parent_molblock()
 
 1. Sets all isotopes to 0 and removes Hs. This extra H removal step is necessary because previous H removal will have skipped D or T atoms (see the page on explicit Hs for more details)
